@@ -676,3 +676,74 @@ body.dark-mode .btn-hero:hover { background: #f8f1e5; color: #2c1810; }
 
 body.dark-mode .hero-title,
 body.dark-mode .hero-text { color: #f8f1e5; }
+
+/* ----- نظرات مشتریان ----- */
+.testimonials {
+  padding: 80px 0;
+  background: var(--color-cream);
+  transition: background var(--transition);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.testimonial-card {
+  background: var(--color-white);
+  padding: 32px 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(44, 24, 16, 0.06);
+  box-shadow: 0 8px 24px rgba(44, 24, 16, 0.04);
+  text-align: center;
+  transition: transform var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+}
+
+.testimonial-stars {
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+
+.testimonial-text {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--color-text);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.testimonial-author {
+  font-weight: 700;
+  color: var(--color-brown-dark);
+  font-size: 0.95rem;
+}
+
+/* دسکتاپ */
+@media (min-width: 768px) {
+  .testimonials {
+    padding: 100px 0;
+  }
+  .testimonials-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+}
+
+/* حالت تیره */
+body.dark-mode .testimonials {
+  background: #1a0e08;
+}
+body.dark-mode .testimonial-card {
+  background: #2c1810;
+  border-color: rgba(248, 241, 229, 0.08);
+}
+body.dark-mode .testimonial-author {
+  color: #e5d7bf;
+}
