@@ -136,7 +136,6 @@ ul {
   left: 0;
   z-index: 1000;
   height: var(--header-height);
-  /* افکت شیشه‌ای به ::before منتقل شد تا منوی موبایل به درستی کار کند */
   transition: box-shadow var(--transition);
 }
 
@@ -200,22 +199,83 @@ ul {
   background: var(--color-beige);
 }
 
-/* ----- منوی ناوبری (دسکتاپ) ----- */
+/* ----- منوی ناوبری (پایه) ----- */
 .nav {
   grid-column: 1;
   justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
-/* ----- حالت موبایل (منوی کشویی از سمت چپ) ----- */
+.nav a {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  transition: background var(--transition), color var(--transition);
+}
+
+.nav a:hover {
+  background: var(--color-beige);
+  color: var(--color-brown-dark);
+}
+
+/* دکمه همبرگری - مخفی در دسکتاپ */
+.menu-toggle {
+  display: none; /* در دسکتاپ مخفی است */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition);
+}
+
+.menu-toggle:hover {
+  background: var(--color-beige);
+}
+
+.menu-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--color-brown-dark);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition), background var(--transition);
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ----- حالت موبایل (منوی کشویی) ----- */
 @media (max-width: 767px) {
+  .menu-toggle {
+    display: flex; /* فقط در موبایل دیده می‌شود */
+  }
+
   .nav {
     position: fixed;
     top: var(--header-height);
     left: 0;
     bottom: 0;
     width: 250px;
-    display: none;
+    display: none; /* مخفی به صورت پیش‌فرض */
     flex-direction: column;
+    align-items: flex-start;
     gap: 8px;
     padding: 24px;
     z-index: 999;
@@ -234,17 +294,7 @@ ul {
     display: block;
     width: 100%;
     padding: 12px 16px;
-    border-radius: var(--radius-sm);
-    font-weight: 500;
-    font-size: 1rem;
-    color: var(--color-text);
-    text-align: left; /* چینش متن‌ها به چپ */
-    transition: background var(--transition), color var(--transition);
-  }
-
-  .nav a:hover {
-    background: var(--color-beige);
-    color: var(--color-brown-dark);
+    text-align: left;
   }
 }
 
