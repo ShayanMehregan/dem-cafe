@@ -1,0 +1,754 @@
+/* ============================================
+   کافه دِم — استایل اصلی (نسخه نهایی و یکپارچه)
+   ============================================ */
+
+/* ----- متغیرها ----- */
+:root {
+  --color-brown-dark: #2c1810;
+  --color-brown: #4a2f1c;
+  --color-brown-light: #6b4729;
+  --color-cream: #f8f1e5;
+  --color-beige: #e5d7bf;
+  --color-text: #2a2018;
+  --color-text-light: #6b5d52;
+  --color-white: #ffffff;
+
+  --font-main: 'Vazirmatn', Tahoma, sans-serif;
+
+  --container-max: 1200px;
+  --container-padding: 20px;
+  --header-height: 76px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 999px;
+
+  --transition: 0.3s ease;
+}
+
+/* ----- ریست و پایه ----- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-text);
+  background-color: var(--color-cream);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  padding-top: var(--header-height);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 700;
+  color: var(--color-brown-dark);
+  margin-bottom: 1.5rem;
+  text-align: center;
+  letter-spacing: -0.5px;
+  transition: color var(--transition);
+}
+
+/* ----- دکمه‌ها ----- */
+.btn {
+  display: inline-block;
+  padding: 14px 34px;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: center;
+  transition: transform var(--transition), background var(--transition), box-shadow var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.btn-primary {
+  background: var(--color-brown-dark);
+  color: var(--color-cream);
+  box-shadow: 0 4px 14px rgba(44, 24, 16, 0.25);
+}
+
+.btn-primary:hover {
+  background: var(--color-beige);
+  color: var(--color-brown-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(44, 24, 16, 0.35);
+}
+
+.btn-hero {
+  background: rgba(229, 215, 191, 0.35);
+  color: var(--color-cream);
+  border: 2px solid var(--color-brown-dark);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.btn-hero:hover {
+  background: var(--color-beige);
+  color: var(--color-brown-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(44, 24, 16, 0.35);
+}
+
+/* ----- هدر ----- */
+.header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1000;
+  height: var(--header-height);
+  /* افکت شیشه‌ای به ::before منتقل شد تا منوی موبایل به درستی کار کند */
+  transition: box-shadow var(--transition);
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(248, 241, 229, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(44, 24, 16, 0.08);
+  z-index: -1;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.header.scrolled {
+  box-shadow: 0 2px 24px rgba(44, 24, 16, 0.1);
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 100%;
+  gap: 20px;
+  padding: 0 24px;
+}
+
+/* لوگو دقیقاً وسط */
+.logo {
+  grid-column: 2;
+  justify-self: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: var(--color-brown-dark);
+  transition: color var(--transition);
+}
+
+/* دکمه‌ها سمت چپ (راست در RTL) */
+.header-actions {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  font-size: 1.2rem;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition);
+}
+
+.theme-toggle:hover {
+  background: var(--color-beige);
+}
+
+/* ----- منوی ناوبری (دسکتاپ) ----- */
+.nav {
+  grid-column: 1;
+  justify-self: start;
+}
+
+/* ----- حالت موبایل (منوی کشویی از سمت چپ) ----- */
+@media (max-width: 767px) {
+  .nav {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    bottom: 0;
+    width: 250px;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+    z-index: 999;
+    background: var(--color-cream);
+    border-left: 1px solid rgba(44, 24, 16, 0.1);
+    box-shadow: 4px 0 30px rgba(44, 24, 16, 0.15);
+    overflow-y: auto;
+    transition: background var(--transition), border-color var(--transition);
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .nav a {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--color-text);
+    text-align: left; /* چینش متن‌ها به چپ */
+    transition: background var(--transition), color var(--transition);
+  }
+
+  .nav a:hover {
+    background: var(--color-beige);
+    color: var(--color-brown-dark);
+  }
+}
+
+/* دکمه همبرگری - فقط در موبایل */
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition);
+}
+
+.menu-toggle:hover {
+  background: var(--color-beige);
+}
+
+.menu-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--color-brown-dark);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition), background var(--transition);
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ----- Hero ----- */
+.hero {
+  position: relative;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--color-cream);
+  background-image: url('hero.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+  overflow: hidden;
+  transition: filter var(--transition);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(44, 24, 16, 0.75) 0%, rgba(44, 24, 16, 0.85) 100%);
+  z-index: 1;
+  transition: background var(--transition);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.hero-tagline {
+  display: inline-block;
+  padding: 6px 18px;
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--color-brown-dark);
+  background: var(--color-beige);
+  border-radius: var(--radius-lg);
+  transition: background var(--transition), color var(--transition);
+}
+
+.hero-title {
+  font-size: clamp(1.75rem, 6vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+.hero-text {
+  max-width: 640px;
+  margin: 0 auto 36px;
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  line-height: 1.9;
+  color: rgba(248, 241, 229, 0.9);
+}
+
+/* ----- مزیت‌ها ----- */
+.features {
+  padding: 80px 0;
+  background: var(--color-cream);
+  transition: background var(--transition);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.feature-card {
+  padding: 28px 20px;
+  text-align: center;
+  background: var(--color-white);
+  border: 1px solid rgba(44, 24, 16, 0.06);
+  border-radius: var(--radius-md);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(44, 24, 16, 0.1);
+}
+
+.feature-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.feature-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-brown-dark);
+  line-height: 1.5;
+  transition: color var(--transition);
+}
+
+/* ----- دربارهٔ ما ----- */
+.about {
+  padding: 80px 0;
+  background: var(--color-beige);
+  transition: background var(--transition);
+}
+
+.about-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.about-image {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto 20px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(44, 24, 16, 0.12);
+}
+
+.about-content .section-title {
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  font-size: 1.05rem;
+  line-height: 2;
+  color: var(--color-text);
+  text-align: center;
+  max-width: 520px;
+  margin: 0 auto;
+  transition: color var(--transition);
+}
+
+/* ----- منو ----- */
+.menu {
+  padding: 80px 0;
+  background: var(--color-cream);
+  transition: background var(--transition);
+}
+
+.menu-list {
+  max-width: 640px;
+  margin: 40px auto 0;
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  padding: 8px 24px;
+  box-shadow: 0 8px 32px rgba(44, 24, 16, 0.08);
+  transition: background var(--transition), box-shadow var(--transition);
+}
+
+.menu-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px dashed rgba(44, 24, 16, 0.15);
+  transition: border-color var(--transition);
+}
+
+.menu-list li:last-child {
+  border-bottom: none;
+}
+
+.menu-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-brown-dark);
+  transition: color var(--transition);
+}
+
+.menu-price {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-brown-light);
+  white-space: nowrap;
+}
+
+/* ----- تماس ----- */
+.contact {
+  padding: 80px 0;
+  background: var(--color-brown-dark);
+  color: var(--color-cream);
+  text-align: center;
+  transition: background var(--transition);
+}
+
+.contact .section-title {
+  color: var(--color-cream);
+}
+
+.contact-info {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 800px;
+  margin: 40px auto;
+}
+
+.contact-item {
+  padding: 24px 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.contact-item strong {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--color-beige);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.contact-item p {
+  font-size: 1.05rem;
+  color: var(--color-cream);
+}
+
+.contact-item a {
+  color: var(--color-cream);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transition);
+}
+
+.contact-item a:hover {
+  border-bottom-color: var(--color-cream);
+}
+
+.contact .btn-primary {
+  background: var(--color-cream);
+  color: var(--color-brown-dark);
+  margin-top: 8px;
+}
+
+.contact .btn-primary:hover {
+  background: var(--color-beige);
+}
+
+/* ----- فوتر ----- */
+.footer {
+  padding: 40px 0;
+  background: #1a0e08;
+  color: var(--color-beige);
+  text-align: center;
+  transition: background var(--transition);
+}
+
+.footer-text {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  color: var(--color-cream);
+}
+
+.footer-copy {
+  font-size: 0.85rem;
+  color: rgba(229, 215, 191, 0.6);
+}
+
+/* ============================================
+   دسکتاپ (min-width: 768px)
+   ============================================ */
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .nav a {
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .hero {
+    min-height: 90vh;
+  }
+
+  .features {
+    padding: 100px 0;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .feature-card {
+    padding: 36px 24px;
+  }
+
+  .feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+  }
+
+  .feature-card h3 {
+    font-size: 1.05rem;
+  }
+
+  .about,
+  .menu,
+  .contact {
+    padding: 100px 0;
+  }
+
+  .about-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 60px;
+  }
+
+  .about-image {
+    flex: 0 0 45%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .about-content {
+    flex: 1;
+  }
+
+  .about-content .section-title,
+  .about-content p {
+    text-align: right;
+    margin-right: 0;
+  }
+
+  .contact-info {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .footer {
+    padding: 50px 0;
+  }
+}
+
+/* ============================================
+   حالت تیره (قهوه‌ای تیره + کرم) - بدون سیاه/سفید
+   ============================================ */
+body.dark-mode {
+  --color-cream: #1a0e08;
+  --color-beige: #2c1810;
+  --color-white: #2c1810;
+  --color-text: #f8f1e5;
+  --color-text-light: #d4c5a9;
+  --color-brown-dark: #f8f1e5;
+  --color-brown: #e5d7bf;
+  --color-brown-light: #d4c5a9;
+}
+
+body.dark-mode .header::before {
+  background: rgba(26, 14, 8, 0.92);
+  border-bottom-color: rgba(248, 241, 229, 0.1);
+}
+
+body.dark-mode .menu-toggle span {
+  background: #f8f1e5;
+}
+
+body.dark-mode .theme-toggle:hover,
+body.dark-mode .menu-toggle:hover {
+  background: #2c1810;
+}
+
+/* منوی موبایل در تم تاریک */
+@media (max-width: 767px) {
+  body.dark-mode .nav {
+    background: var(--color-cream);
+    border-left-color: rgba(248, 241, 229, 0.1);
+    box-shadow: 4px 0 30px rgba(0, 0, 0, 0.6);
+  }
+
+  body.dark-mode .nav a:hover {
+    background: var(--color-beige);
+    color: var(--color-cream);
+  }
+}
+
+body.dark-mode .feature-card,
+body.dark-mode .menu-list {
+  background: #2c1810;
+  border-color: rgba(248, 241, 229, 0.08);
+}
+
+body.dark-mode .menu-list li {
+  border-bottom-color: rgba(248, 241, 229, 0.15);
+}
+
+body.dark-mode .contact {
+  background: #0d0704;
+}
+
+body.dark-mode .contact-item {
+  background: rgba(248, 241, 229, 0.05);
+  border-color: rgba(248, 241, 229, 0.1);
+}
+
+body.dark-mode .contact .btn-primary {
+  background: #f8f1e5;
+  color: #2c1810;
+}
+
+body.dark-mode .contact .btn-primary:hover {
+  background: #e5d7bf;
+}
+
+/* روشن‌تر کردن عکس Hero در تم تاریک */
+body.dark-mode .hero {
+  filter: brightness(1.25);
+}
+
+body.dark-mode .hero-overlay {
+  background: linear-gradient(180deg, rgba(13, 7, 4, 0.6) 0%, rgba(13, 7, 4, 0.8) 100%);
+}
+
+/* خوانا کردن متن‌های بخش تماس و فوتر در تم تاریک */
+body.dark-mode .contact .section-title,
+body.dark-mode .contact-item strong,
+body.dark-mode .contact-item p,
+body.dark-mode .contact-item a,
+body.dark-mode .footer-text,
+body.dark-mode .footer-copy {
+  color: #f8f1e5;
+}
+
+/* دکمه شفاف Hero در تم تاریک */
+body.dark-mode .btn-hero {
+  background: rgba(248, 241, 229, 0.15);
+  color: #f8f1e5;
+  border-color: #f8f1e5;
+}
+
+body.dark-mode .btn-hero:hover {
+  background: #f8f1e5;
+  color: #2c1810;
+}
+
+/* اصلاح خوانایی متن‌های Hero در تم تاریک */
+body.dark-mode .hero-title,
+body.dark-mode .hero-text {
+  color: #f8f1e5; /* کرم روشن */
+}
