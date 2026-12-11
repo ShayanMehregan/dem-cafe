@@ -852,3 +852,26 @@ body.dark-mode .gallery { background: #2c1810; }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-brown);
 }
+
+/* ============================================
+   انیمیشن اسکرول (Fade-in)
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* کاهش انیمیشن برای کاربرانی که ترجیح می‌دهند (دسترس‌پذیری) */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
