@@ -875,3 +875,109 @@ body.dark-mode .gallery { background: #2c1810; }
     transition: none;
   }
 }
+
+/* ============================================
+   سوالات متداول (FAQ)
+   ============================================ */
+.faq {
+  padding: 80px 0;
+  background: var(--color-cream);
+  transition: background var(--transition);
+}
+
+.faq-list {
+  max-width: 800px;
+  margin: 40px auto 0;
+}
+
+.faq-item {
+  background: var(--color-white);
+  border: 1px solid rgba(44, 24, 16, 0.08);
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: box-shadow var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.faq-item:hover {
+  box-shadow: 0 8px 24px rgba(44, 24, 16, 0.08);
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-brown-dark);
+  transition: color var(--transition);
+}
+
+.faq-icon {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--color-brown-light);
+  transition: transform var(--transition), color var(--transition);
+  flex-shrink: 0;
+  margin-right: 12px;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+  padding: 0 24px;
+}
+
+.faq-answer p {
+  color: var(--color-text);
+  line-height: 1.9;
+  padding-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 200px;
+  opacity: 1;
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(45deg);
+  color: var(--color-brown-dark);
+}
+
+/* دسکتاپ */
+@media (min-width: 768px) {
+  .faq {
+    padding: 100px 0;
+  }
+  .faq-question {
+    font-size: 1.15rem;
+    padding: 24px 32px;
+  }
+  .faq-answer {
+    padding: 0 32px;
+  }
+  .faq-answer p {
+    font-size: 1rem;
+    padding-bottom: 24px;
+  }
+}
+
+/* حالت تیره */
+body.dark-mode .faq {
+  background: #1a0e08;
+}
+body.dark-mode .faq-item {
+  background: #2c1810;
+  border-color: rgba(248, 241, 229, 0.08);
+}
+body.dark-mode .faq-question {
+  color: #f8f1e5;
+}
+body.dark-mode .faq-answer p {
+  color: #d4c5a9;
+}
