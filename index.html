@@ -12,32 +12,33 @@
 <body>
 
   <header class="header">
-  <div class="container header-inner">
-    <a href="#hero" class="logo">DEM</a>
-    <nav class="nav" id="nav">
-      <a href="#features">چرا دِم؟</a>
-      <a href="#about">دربارهٔ ما</a>
-      <a href="#menu">منو</a>
-      <a href="#testimonials">نظرات</a>
-      <a href="#contact">تماس</a>
-    </nav>
-    <div class="header-actions">
-      <button class="theme-toggle" id="themeToggle" aria-label="تغییر تم">🌙</button>
-      <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+    <div class="container header-inner">
+      <a href="#hero" class="logo">DEM</a>
+      <nav class="nav" id="nav">
+        <a href="#features">چرا دِم؟</a>
+        <a href="#about">دربارهٔ ما</a>
+        <a href="#menu">منو</a>
+        <a href="#gallery">گالری</a>
+        <a href="#testimonials">نظرات</a>
+        <a href="#contact">تماس</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="تغییر تم">🌙</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
 
   <section class="hero" id="hero">
     <div class="hero-overlay"></div>
     <div class="container hero-content">
       <p class="hero-tagline">یک فنجان آرامش</p>
       <h1 class="hero-title">روزت رو با یک فنجان بهتر شروع کن.</h1>
-      <p class="hero-text">در دِم، قهوهٔ باکیفیت، فضای آرام و طعم‌های تازه کنار هم قرار گرفته‌اند تا لحظه‌ای متفاوت برایت بسازند.</p>
+      <p class="hero-text">دِم جایی است برای نفس کشیدن. جایی که عطر قهوهٔ تازه، موسیقی ملایم و فضای گرم، خستگی روز را از تنت بیرون می‌کند. قهوه‌ات را بساز، بقیه‌اش با ما.</p>
       <a href="tel:02188770000" class="btn btn-hero">تماس با کافه</a>
     </div>
   </section>
@@ -46,22 +47,39 @@
     <div class="container">
       <h2 class="section-title">چرا دِم؟</h2>
       <div class="features-grid">
-        <div class="feature-card">
+        
+        <div class="feature-card" onclick="toggleFeature(this)">
           <div class="feature-icon">☕</div>
-          <h3>قهوه با دانه‌های تازه</h3>
+          <h3>قهوهٔ تازه‌دم</h3>
+          <div class="feature-details">
+            <p>دانه‌هایی که دقیقاً جلوی چشمانت آسیاب می‌شوند و طعمی را می‌سازند که فراموش نمی‌کنی.</p>
+          </div>
         </div>
-        <div class="feature-card">
+
+        <div class="feature-card" onclick="toggleFeature(this)">
           <div class="feature-icon">🌿</div>
-          <h3>محیط آرام و دلنشین</h3>
+          <h3>پناهگاه روزانه</h3>
+          <div class="feature-details">
+            <p>فضایی گرم و آرام، دور از هیاهوی شهر، برای مکث، مطالعه یا یک قرار دوستانه.</p>
+          </div>
         </div>
-        <div class="feature-card">
+
+        <div class="feature-card" onclick="toggleFeature(this)">
           <div class="feature-icon">🍰</div>
-          <h3>منوی متنوع</h3>
+          <h3>منوی به‌روز</h3>
+          <div class="feature-details">
+            <p>شیرینی‌های تازه‌ای که هر روز صبح با مواد اولیهٔ درجه‌یک پخته می‌شوند.</p>
+          </div>
         </div>
-        <div class="feature-card">
+
+        <div class="feature-card" onclick="toggleFeature(this)">
           <div class="feature-icon">🛍️</div>
-          <h3>امکان سفارش بیرون‌بر</h3>
+          <h3>قهوه‌ات را با خودت ببر</h3>
+          <div class="feature-details">
+            <p>حتی وقتی عجله داری، می‌توانی فنجان قهوه‌ات را در دست بگیری و طعم دِم را همراهت ببری.</p>
+          </div>
         </div>
+
       </div>
     </div>
   </section>
@@ -73,7 +91,29 @@
       </div>
       <div class="about-content">
         <h2 class="section-title">دربارهٔ ما</h2>
-        <p>دِم فضایی برای مکث، گفتگو و لذت بردن از قهوه است. ما تلاش می‌کنیم با استفاده از دانه‌های تازه و مواد اولیهٔ باکیفیت، تجربه‌ای دلنشین برای مهمانانمان فراهم کنیم.</p>
+        <p>داستان دِم از یک عشق ساده شروع شد: عشق به قهوه‌ای که فقط یک نوشیدنی نیست، بلکه یک بهانه برای توقف و گفتگو است. ما فضایی ساختیم که حس خانه را داشته باشد، اما با عطر قهوه‌ای که در خانه پیدا نمی‌شود.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- بخش گالری تصاویر -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <h2 class="section-title">گوشه‌ای از دِم</h2>
+      <div class="gallery-grid">
+        <!-- از عکس‌های فعلی به عنوان جایگزین موقت استفاده می‌کنیم تا زمانی که عکس‌های جدید را آپلود کنی -->
+        <div class="gallery-item">
+          <img src="hero.jpg" alt="فضای کافه" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="about.jpg" alt="دکوراسیون داخلی" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="hero.jpg" alt="نورپردازی کافه" loading="lazy" style="object-position: top;">
+        </div>
+        <div class="gallery-item">
+          <img src="about.jpg" alt="میزهای کافه" loading="lazy" style="object-position: bottom;">
+        </div>
       </div>
     </div>
   </section>
@@ -81,6 +121,7 @@
   <section class="menu" id="menu">
     <div class="container">
       <h2 class="section-title">منوی کافه</h2>
+      <p class="menu-subtitle">هر آنچه برای یک روز خوب نیاز دارید، از یک اسپرسوی ساده تا یک کیک شکلاتی.</p>
       <ul class="menu-list">
         <li><span class="menu-name">اسپرسو</span><span class="menu-price">۹۵٬۰۰۰ تومان</span></li>
         <li><span class="menu-name">آمریکانو</span><span class="menu-price">۱۱۰٬۰۰۰ تومان</span></li>
@@ -92,30 +133,29 @@
     </div>
   </section>
 
-<!-- بخش نظرات مشتریان -->
-<section class="testimonials" id="testimonials">
-  <div class="container">
-    <h2 class="section-title">مهمان‌های ما چه می‌گویند؟</h2>
-    <div class="testimonials-grid">
-      <div class="testimonial-card">
-        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-        <p class="testimonial-text">«فضای دِم فوق‌العاده آرامش‌بخشه. لاته‌شون یکی از بهترین‌هایی بود که تا حالا خوردم. حتماً دوباره میام.»</p>
-        <p class="testimonial-author">— سارا مهرگان</p>
-      </div>
-      <div class="testimonial-card">
-        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-        <p class="testimonial-text">«برای کار کردن با لپ‌تاپ میام اینجا. اینترنت خوب، قهوه عالی و پرسنل خیلی خوش‌برخورد. جای مورد علاقه‌مه.»</p>
-        <p class="testimonial-author">— امیر رادان</p>
-      </div>
-      <div class="testimonial-card">
-        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
-        <p class="testimonial-text">«ترکیب طعم‌ها و کیفیت مواد اولیه واقعاً حس می‌شه. محیطش هم خیلی تمیز و دلنشینه.»</p>
-        <p class="testimonial-author">— نگار جمشیدی</p>
+  <!-- بخش نظرات مشتریان -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <h2 class="section-title">مهمان‌های ما چه می‌گویند؟</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">«فضای دِم فوق‌العاده آرامش‌بخشه. لاته‌شون یکی از بهترین‌هایی بود که تا حالا خوردم. حتماً دوباره میام.»</p>
+          <p class="testimonial-author">— سارا مهرگان</p>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">«برای کار کردن با لپ‌تاپ میام اینجا. اینترنت خوب، قهوه عالی و پرسنل خیلی خوش‌برخورد. جای مورد علاقه‌مه.»</p>
+          <p class="testimonial-author">— امیر رادان</p>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p class="testimonial-text">«ترکیب طعم‌ها و کیفیت مواد اولیه واقعاً حس می‌شه. محیطش هم خیلی تمیز و دلنشینه.»</p>
+          <p class="testimonial-author">— نگار جمشیدی</p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
-
+  </section>
 
   <section class="contact" id="contact">
     <div class="container contact-inner">
