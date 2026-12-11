@@ -68,6 +68,7 @@
       <a href="#gallery">گالری</a>
       <a href="#menu">منو</a>
       <a href="#testimonials">نظرات</a>
+      <a href="#faq">سوالات</a>
       <a href="#contact">تماس</a>
     </nav>
       <div class="header-actions">
@@ -204,6 +205,51 @@
     </div>
   </section>
 
+  <!-- بخش سوالات متداول -->
+  <section class="faq reveal" id="faq">
+    <div class="container">
+      <h2 class="section-title">سوالات پرتکرار</h2>
+      <div class="faq-list">
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <h3 class="faq-question">
+            <span>آیا امکان رزرو میز هست؟</span>
+            <span class="faq-icon">+</span>
+          </h3>
+          <div class="faq-answer">
+            <p>بله، می‌توانید از طریق شماره تماس یا پیام در واتساپ، میز خود را رزرو کنید. برای گروه‌های بیش از ۶ نفر، لطفاً ۲۴ ساعت قبل هماهنگ کنید.</p>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <h3 class="faq-question">
+            <span>آیا پارکینگ دارید؟</span>
+            <span class="faq-icon">+</span>
+          </h3>
+          <div class="faq-answer">
+            <p>پارکینگ اختصاصی نداریم، اما در خیابان‌های اطراف فضای پارک عمومی وجود دارد. ایستگاه مترو ولیعصر نیز در ۵ دقیقی پیاده‌روی قرار دارد.</p>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <h3 class="faq-question">
+            <span>برای کار کردن با لپ‌تاپ جای مناسبی دارید؟</span>
+            <span class="faq-icon">+</span>
+          </h3>
+          <div class="faq-answer">
+            <p>بله، دِم دارای میزهای بزرگ با دسترسی به پریز برق است و اینترنت رایگان پرسرعت نیز برای مهمانان فراهم است.</p>
+          </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <h3 class="faq-question">
+            <span>آیا منو گیاهی هم دارید؟</span>
+            <span class="faq-icon">+</span>
+          </h3>
+          <div class="faq-answer">
+            <p>بله، نوشیدنی‌های گیاهی (مانند شیر جو، بادام و نارگیل) و شیرینی‌های وگان در منوی دِم موجود است. برای اطلاعات بیشتر با پرسنل هماهنگ کنید.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="contact reveal" id="contact">
     <div class="container contact-inner">
       <h2 class="section-title">تماس با ما</h2>
@@ -231,6 +277,11 @@
       <p class="footer-copy">© ۱۴۰۵ کافه دِم</p>
     </div>
   </footer>
+
+  <!-- دکمه بازگشت به بالا -->
+  <button class="back-to-top" id="backToTop" aria-label="بازگشت به بالا">
+    ↑
+  </button>
 
   <script src="script.js"></script>
 </body>
