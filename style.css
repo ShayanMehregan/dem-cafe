@@ -247,36 +247,39 @@ ul { list-style: none; }
    ============================================ */
 @media (max-width: 767px) {
   .header-inner {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    display: flex;
+    justify-content: space-between; /* چپ، وسط، راست رو خودش مدیریت می‌کنه */
     align-items: center;
-    padding: 0 16px; /* کمی کم کردن فاصله در گوشی */
+    padding: 0 16px;
   }
 
-  /* ترفند طلایی: تگ والد را نادیده بگیر و دکمه‌ها را مستقیماً در گرید بچین */
   .header-actions {
-    display: contents; 
+    display: flex; /* برمی‌گردونیم به حالت عادی */
+    flex: 1; /* فضا رو مساوی تقسیم می‌کنه */
+    justify-content: flex-end; /* دکمه‌ها رو می‌بره سمت چپ (چون RTL هستیم، flex-end یعنی چپ) */
   }
 
   .menu-toggle {
     display: flex;
-    grid-column: 1; /* ستون اول در RTL یعنی سمت راست */
-    justify-self: start;
-  }
-
-  .logo {
-    grid-column: 2;
-    justify-self: center;
-    margin: 0; /* حذف مارجین اتوماتیک برای اینکه وسط دقیق بماند */
-    font-size: 1.4rem; /* کمی کوچک‌تر برای موبایل */
+    order: 3; /* میره آخر، یعنی سمت راست */
   }
 
   .theme-toggle {
-    grid-column: 3; /* ستون سوم در RTL یعنی سمت چپ */
-    justify-self: end;
+    /* داخل header-actions هست، پس نیازی به تنظیم جداگانه نداره */
   }
 
-  /* تنظیمات منوی کشویی */
+  .logo {
+    order: 2; /* میره وسط */
+    margin: 0;
+    font-size: 1.4rem;
+    flex: 0 0 auto; /* اجازه نمی‌ده لوگو کشیده بشه */
+  }
+
+  .header-actions {
+    order: 1; /* میره اول، یعنی سمت چپ */
+  }
+
+  /* تنظیمات منوی کشویی (همون قبلی) */
   .nav {
     position: fixed;
     top: var(--header-height);
