@@ -248,38 +248,36 @@ ul { list-style: none; }
 @media (max-width: 767px) {
   .header-inner {
     display: flex;
-    justify-content: space-between; /* چپ، وسط، راست رو خودش مدیریت می‌کنه */
     align-items: center;
+    justify-content: space-between;
+    height: 100%;
     padding: 0 16px;
   }
 
+  /* ترفند کلیدی: از display: contents استفاده می‌کنیم تا دکمه‌ها از تگ والد جدا شوند */
   .header-actions {
-    display: flex; /* برمی‌گردونیم به حالت عادی */
-    flex: 1; /* فضا رو مساوی تقسیم می‌کنه */
-    justify-content: flex-end; /* دکمه‌ها رو می‌بره سمت چپ (چون RTL هستیم، flex-end یعنی چپ) */
+    display: contents;
   }
 
-  .menu-toggle {
-    display: flex;
-    order: 3; /* میره آخر، یعنی سمت راست */
-  }
-
-  .theme-toggle {
-    /* داخل header-actions هست، پس نیازی به تنظیم جداگانه نداره */
-  }
-
+  /* لوگو وسط (order: 2) */
   .logo {
-    order: 2; /* میره وسط */
+    order: 2;
     margin: 0;
     font-size: 1.4rem;
-    flex: 0 0 auto; /* اجازه نمی‌ده لوگو کشیده بشه */
   }
 
-  .header-actions {
-    order: 1; /* میره اول، یعنی سمت چپ */
+  /* همبرگری راست (order: 1 یعنی اولین آیتم از سمت راست در RTL) */
+  .menu-toggle {
+    display: flex;
+    order: 1;
   }
 
-  /* تنظیمات منوی کشویی (همون قبلی) */
+  /* دکمه تم چپ (order: 3 یعنی آخرین آیتم از سمت چپ) */
+  .theme-toggle {
+    order: 3;
+  }
+
+  /* تنظیمات منوی کشویی */
   .nav {
     position: fixed;
     top: var(--header-height);
