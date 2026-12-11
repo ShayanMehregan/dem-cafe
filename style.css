@@ -365,6 +365,7 @@ body.dark-mode .menu-toggle:hover { background: #2c1810; }
   background: var(--color-white);
   border: 1px solid rgba(44, 24, 16, 0.06);
   border-radius: var(--radius-md);
+  cursor: pointer; /* نشان می‌دهد کارت قابل کلیک است */
   transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
 }
 
@@ -385,6 +386,26 @@ body.dark-mode .menu-toggle:hover { background: #2c1810; }
   color: var(--color-brown-dark);
   line-height: 1.5;
   transition: color var(--transition);
+}
+
+/* استایل‌های بخش بازشو (Accordion) */
+.feature-details {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.4s ease;
+}
+
+.feature-card.active .feature-details {
+  max-height: 150px;
+  opacity: 1;
+  margin-top: 16px;
+}
+
+.feature-details p {
+  font-size: 0.9rem;
+  color: var(--color-text);
+  line-height: 1.8;
 }
 
 /* ============================================
@@ -434,9 +455,19 @@ body.dark-mode .menu-toggle:hover { background: #2c1810; }
   transition: background var(--transition);
 }
 
+.menu-subtitle {
+  text-align: center;
+  color: var(--color-text);
+  max-width: 600px;
+  margin: 0 auto 40px;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  transition: color var(--transition);
+}
+
 .menu-list {
   max-width: 640px;
-  margin: 40px auto 0;
+  margin: 0 auto;
   background: var(--color-white);
   border-radius: var(--radius-md);
   padding: 8px 24px;
@@ -516,6 +547,41 @@ body.dark-mode .menu-toggle:hover { background: #2c1810; }
   font-weight: 700;
   color: var(--color-brown-dark);
   font-size: 0.95rem;
+}
+
+/* ============================================
+   گالری تصاویر
+   ============================================ */
+.gallery {
+  padding: 80px 0;
+  background: var(--color-beige);
+  transition: background var(--transition);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* در موبایل ۲ ستون */
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 1 / 1; /* نسبت مربعی برای تمیزی */
+  box-shadow: 0 8px 24px rgba(44, 24, 16, 0.1);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05); /* افکت زوم هنگام هاور */
 }
 
 /* ============================================
@@ -611,14 +677,19 @@ body.dark-mode .menu-toggle:hover { background: #2c1810; }
   .feature-icon { font-size: 2.5rem; margin-bottom: 16px; }
   .feature-card h3 { font-size: 1.05rem; }
 
-  .about, .menu, .testimonials, .contact { padding: 100px 0; }
+  .about, .menu, .testimonials, .gallery, .contact { padding: 100px 0; }
   .about-inner { flex-direction: row; align-items: center; gap: 60px; }
   .about-image { flex: 0 0 45%; max-width: 100%; margin: 0; }
   .about-content { flex: 1; }
   .about-content .section-title, .about-content p { text-align: right; margin-right: 0; }
-  
+
   .testimonials-grid { grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  
+
+  .gallery-grid {
+    grid-template-columns: repeat(4, 1fr); /* در دسکتاپ ۴ ستون */
+    gap: 20px;
+  }
+
   .contact-info { grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .footer { padding: 50px 0; }
 }
@@ -676,3 +747,7 @@ body.dark-mode .hero-title,
 body.dark-mode .hero-text { color: #f8f1e5; }
 
 body.dark-mode .testimonial-author { color: #e5d7bf; }
+
+body.dark-mode .menu-subtitle { color: #f8f1e5; }
+body.dark-mode .feature-details p { color: #d4c5a9; }
+body.dark-mode .gallery { background: #2c1810; }
