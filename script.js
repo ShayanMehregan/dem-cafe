@@ -81,4 +81,29 @@
     element.classList.add('active');
   };
 
+/* ----- انیمیشن اسکرول (Fade-in) ----- */
+const revealElements = document.querySelectorAll('.reveal');
+
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(function(entries, observer) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        observer.unobserve(entry.target); // بعد از نمایش، دیگر نظارت نکن
+      }
+    });
+  }, {
+    threshold: 0.15 // وقتی ۱۵٪ از بخش وارد صفحه شد، فعال شود
+  });
+  
+  revealElements.forEach(function(el) {
+    revealObserver.observe(el);
+  });
+} else {
+  // اگر مرورگر قدیمی بود، همه را فوراً نشان بده
+  revealElements.forEach(function(el) {
+    el.classList.add('active');
+  });
+}
+
 })();
