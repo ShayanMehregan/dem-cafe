@@ -16,7 +16,6 @@
       menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
 
-    // بستن منو با کلیک روی لینک‌ها
     nav.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () {
         nav.classList.remove('open');
@@ -25,7 +24,6 @@
       });
     });
 
-    // بستن منو با کلیک بیرون
     document.addEventListener('click', function (e) {
       if (!nav.contains(e.target) && !menuToggle.contains(e.target)) {
         nav.classList.remove('open');
@@ -50,25 +48,37 @@
   }
 
   /* ----- تغییر تم تیره/روشن ----- */
-const themeToggle = document.getElementById('themeToggle');
+  const themeToggle = document.getElementById('themeToggle');
 
-if (themeToggle) {
-  // بررسی اینکه قبلاً تم تیره انتخاب شده یا نه
-  if (localStorage.getItem('theme') === 'dark') {
-    document.body.classList.add('dark-mode');
-    themeToggle.textContent = '☀️';
+  if (themeToggle) {
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+      themeToggle.textContent = '☀️';
+    }
+
+    themeToggle.addEventListener('click', function () {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
   }
 
-  themeToggle.addEventListener('click', function () {
-    document.body.classList.toggle('dark-mode');
-    const isDark = document.body.classList.contains('dark-mode');
-    
-    // تغییر آیکون
-    themeToggle.textContent = isDark ? '☀️' : '🌙';
-    
-    // ذخیره انتخاب کاربر در حافظه مرورگر
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-  });
-}
-  
+  /* ----- باز و بسته کردن کارت‌های مزیت‌ها (Accordion) ----- */
+  window.toggleFeature = function(element) {
+    // اگر کارت قبلاً باز بود، فقط ببندش
+    if (element.classList.contains('active')) {
+      element.classList.remove('active');
+      return;
+    }
+
+    // بستن تمام کارت‌های باز دیگر (تا فقط یکی باز بماند)
+    document.querySelectorAll('.feature-card').forEach(function(card) {
+      card.classList.remove('active');
+    });
+
+    // باز کردن کارت جدید
+    element.classList.add('active');
+  };
+
 })();
