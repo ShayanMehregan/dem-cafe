@@ -106,4 +106,20 @@ if ('IntersectionObserver' in window) {
   });
 }
 
+/* ----- باز و بسته کردن سوالات متداول ----- */
+window.toggleFaq = function(element) {
+  const wasActive = element.classList.contains('active');
+  
+  // بستن همه سوالات باز
+  document.querySelectorAll('.faq-item').forEach(function(item) {
+    item.classList.remove('active');
+  });
+  
+  // اگر قبلاً بسته بود، بازش کن
+  if (!wasActive) {
+    element.classList.add('active');
+  }
+};
+
+
 })();
